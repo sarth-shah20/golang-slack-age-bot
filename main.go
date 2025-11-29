@@ -21,9 +21,7 @@ func printCommandEvents(analyticsChannel <- chan *slacker.CommandEvent){
 }
 
 func main(){
-	os.Setenv("SLACK_BOT_TOKEN","xoxb-9866084324499-9870482691670-BSIjXG7bwMS3Ul0WHokc42GP")
-	os.Setenv("SLACK_APP_TOKEN","xapp-1-A09RNEHPHC2-9885398084273-aac6a5c6188eb6ace57fd0246362d1a270abad7f1dc6ccf4496b217a84b66ab2")
-
+	
 	bot := slacker.NewClient(os.Getenv("SLACK_BOT_TOKEN"), os.Getenv("SLACK_APP_TOKEN"))
 
 	go printCommandEvents(bot.CommandEvents())
